@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" translate="no">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
   <title>سبورة المعلم المصري - إعدادي</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>
@@ -12,7 +13,6 @@
       --dot-color: #d8d9e3;
       --ink-dark: #1c1d24;
       --accent: #6c5ce7;
-      --pill-bg: #17181f;
     }
 
     * {
@@ -72,9 +72,9 @@
       background: #5b4cf5;
       display: grid;
       place-items: center;
-      font-size: 15px;
-      letter-spacing: 1px;
+      font-size: 14px;
       font-weight: 800;
+      flex-shrink: 0;
     }
 
     select.lesson-pick {
@@ -86,7 +86,7 @@
       font-family: 'Cairo', sans-serif;
       font-size: 12px;
       outline: none;
-      max-width: 210px;
+      max-width: 225px;
     }
 
     .board-area {
@@ -121,6 +121,7 @@
       display: grid;
       place-items: center;
       box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+      flex-shrink: 0;
     }
 
     .circle-btn.light {
@@ -138,7 +139,7 @@
       position: relative;
       z-index: 3;
       align-self: center;
-      background: rgba(24, 25, 32, 0.07);
+      background: rgba(24, 25, 32, 0.08);
       color: #3c3f52;
       font-size: 12px;
       font-weight: 700;
@@ -161,16 +162,16 @@
 
     .handwriting-title {
       font-family: 'Cairo', 'Caveat', cursive;
-      font-size: 26px;
+      font-size: 25px;
       font-weight: 800;
       color: #2d238a;
       text-align: center;
-      min-height: 38px;
+      min-height: 36px;
     }
 
     .board-line {
       font-family: 'Cairo', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       line-height: 1.65;
       color: var(--ink-dark);
@@ -181,8 +182,9 @@
       direction: ltr;
       text-align: left;
       font-family: 'Caveat', 'Cairo', sans-serif;
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 700;
+    
       color: #0f766e;
       background: rgba(15, 118, 110, 0.08);
       border-left: 4px solid #0f766e;
@@ -192,8 +194,8 @@
 
     .spoken-caption {
       margin-top: auto;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(28, 29, 36, 0.1);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(28, 29, 36, 0.12);
       border-radius: 16px;
       padding: 10px 14px;
       font-size: 14px;
@@ -244,6 +246,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .mic-btn {
@@ -257,6 +260,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      flex-shrink: 0;
     }
 
     .api-bar {
@@ -278,10 +282,11 @@
       padding: 5px 8px;
       font-size: 11px;
       outline: none;
+      direction: ltr;
     }
   </style>
 </head>
-<body>
+<body class="notranslate">
   <div class="app-shell">
     <div class="top-bar">
       <div class="brand">
@@ -299,7 +304,7 @@
       <div class="board-controls">
         <button class="circle-btn light" title="مسح السبورة" onclick="clearBoard()">✕</button>
         <div class="right-controls">
-          <button class="circle-btn" id="muteBtn" title="تشغيل/كتم الصوت" onclick="toggleMute()">🔊</button>
+          <button class="circle-btn" id="muteBtn" title="تشغيل/كتم الصوت" onclick="toggleMute()">♪</button>
           <button class="circle-btn" id="pauseBtn" title="إيقاف مؤقت/استئناف" onclick="togglePause()">❚❚</button>
           <div class="mascot">00</div>
         </div>
@@ -316,15 +321,15 @@
 
     <div class="composer-wrap">
       <div class="input-box">
-        <textarea id="questionInput" rows="1" placeholder="تانية إعدادي الترم الأول If قاعدة..."></textarea>
+        <textarea id="questionInput" rows="1" placeholder="اكتب درس أو سؤال في إعدادي..."></textarea>
         <button class="send-btn" title="إرسال" onclick="handleAsk()">➤</button>
       </div>
       <button class="mic-btn" title="إدخال صوتي" onclick="startVoiceInput()">🎤</button>
     </div>
 
     <div class="api-bar">
-      <span>Gemini Key (اختياري للأسئلة الحرة):</span>
-      <input type="password" id="apiKeyInput" placeholder="ألصق مفتاح Gemini API هنا..." />
+      <span>Gemini Key (اختياري):</span>
+      <input type="password" id="apiKeyInput" placeholder="AIza..." />
     </div>
   </div>
 
@@ -336,15 +341,15 @@
           {
             speech: "أهلاً بيك يا بطل! النهاردة هناخد الحالة الأولى لقاعدة If في منهج تانية إعدادي.",
             type: "line",
-            text: "الحالة الأولى (First Conditional) بتعبر عن احتمال حقيقي أو ممكن يحصل في المستقبل."
+            text: "الحالة الأولى (First Conditional) بتعبر عن احتمال ممكن يحصل في المستقبل."
           },
           {
-            speech: "التكوين الأساسي سهل جداً: If يجي بعدها مضارع بسيط، والجملة التانية تكون Will والمصدر.",
+            speech: "التكوين الأساسي: If يجي بعدها مضارع بسيط، والجملة التانية تكون Will والمصدر.",
             type: "formula",
             text: "If + Present Simple  -->  will + inf."
           },
           {
-            speech: "خد المثال ده: لو ذاكرت كويس، هتنجح. لاحظ study مضارع بسيط و will pass فعل في المصدر.",
+            speech: "مثال عملي: لو ذاكرت كويس، هتنجح.",
             type: "formula",
             text: "If you study hard, you will pass."
           }
@@ -371,7 +376,7 @@
           {
             speech: "الحركة الموجية هي الحركة الدورية الناشئة عن اهتزاز دقائق الوسط في لحظة ما وباتجاه معين.",
             type: "line",
-            text: "الموجة بتتكون من قمم وقيعان في الموجات المستعرضة، وتضاغطات وتخلخلات في الطولية."
+            text: "الموجة المستعرضة: قمم وقيعان. الموجة الطولية: تضاغطات وتخلخلات."
           },
           {
             speech: "وقانون سرعة انتشار الموجة بيساوي التردد في الطول الموجي.",
@@ -411,7 +416,7 @@
 
     function toggleMute() {
       isMuted = !isMuted;
-      document.getElementById("muteBtn").textContent = isMuted ? "🔇" : "🔊";
+      document.getElementById("muteBtn").textContent = isMuted ? "×" : "♪";
       if (isMuted) stopSpeech();
     }
 
@@ -499,6 +504,16 @@
       window.speechSynthesis.speak(utter);
     }
 
+    function extractJsonObject(str) {
+      const noFence = str.replace(/```json|```/gi, "").trim();
+      const start = noFence.indexOf("{");
+      const end = noFence.lastIndexOf("}");
+      if (start !== -1 && end !== -1 && end > start) {
+        return JSON.parse(noFence.slice(start, end + 1));
+      }
+      return JSON.parse(noFence);
+    }
+
     async function handleAsk() {
       const input = document.getElementById("questionInput");
       const q = input.value.trim();
@@ -509,18 +524,20 @@
       if (!apiKey) {
         runLessonSteps(q, [
           {
-            speech: `سؤالك هو: ${q}. عشان أشرح أي سؤال جديد خارج الدروس الجاهزة، حط مفتاح Gemini API تحت أو اختار درس من القائمة فوق.`,
+            speech: `سؤالك هو: ${q}. اختار درس من القائمة فوق أو حط مفتاح Gemini API تحت عشان أجاوب على الأسئلة الحرة.`,
             type: "line",
-            text: `السؤال: ${q}\nالوضع الحالي: دروس إعدادي جاهزة + ربط Gemini API للأسئلة الحرة.`
+            text: `السؤال: ${q}\nالدروس الجاهزة في القائمة تعمل بدون مفتاح.`
           }
         ]);
         return;
       }
 
-      setStatus("جاري تجهيز الشرح...");
+      setStatus("جاري تحضير شرح مفصل...");
       try {
-        const prompt = `أنت معلم مصري للمرحلة الإعدادية تشرح على سبورة بيضاء. رد بصيغة JSON فقط بدون markdown:
-{"title":"عنوان الدرس","steps":[{"speech":"كلام الشرح بالعامية المصرية المبسطة","type":"line أو formula","text":"النص أو القاعدة التي تكتب على السبورة"}]}.
+        const prompt = `أنت معلم مصري خبير للمرحلة الإعدادية تشرح على سبورة بيضاء بأسلوب واضح ومفصل.
+اشرح الموضوع التالي في 5 إلى 7 خطوات متدرجة (تعريف، شرح، قاعدة/قانون، أمثلة محلولة، وتنبيهات الامتحانات).
+أرجع JSON فقط بهذا الشكل بدون أي شرح خارج الـ JSON:
+{"title":"عنوان الدرس","steps":[{"speech":"كلام الشرح بالعامية المصرية المبسطة","type":"line","text":"النص الذي يكتب على السبورة"}]}.
 المطلوب: ${q}`;
 
         const res = await fetch(
@@ -529,18 +546,34 @@
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: prompt }] }]
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: {
+                maxOutputTokens: 2500,
+                temperature: 0.5
+              }
             })
           }
         );
+
         const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `HTTP ${res.status}`);
+        }
+
         const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
-        const clean = raw.replace(/```json|```/g, "").trim();
-        const parsed = JSON.parse(clean);
-        runLessonSteps(parsed.title || q, parsed.steps || []);
+        if (!raw) {
+          throw new Error("لم يرجع نص من النموذج");
+        }
+
+        const parsed = extractJsonObject(raw);
+        if (!Array.isArray(parsed.steps) || parsed.steps.length === 0) {
+          throw new Error("صيغة الخطوات غير مكتملة");
+        }
+
+        runLessonSteps(parsed.title || q, parsed.steps);
       } catch (err) {
-        setStatus("حدث خطأ في الاتصال");
-        document.getElementById("spokenCaption").textContent = "تأكد من مفتاح الـ API أو الاتصال بالإنترنت.";
+        setStatus("خطأ في الطلب");
+        document.getElementById("spokenCaption").textContent = `السبب: ${err.message || "تأكد من المفتاح أو الاتصال"}`;
       }
     }
 
