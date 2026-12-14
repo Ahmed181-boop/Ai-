@@ -189,6 +189,7 @@
       border-left: 4px solid #0f766e;
       padding: 8px 12px;
       border-radius: 10px;
+      white-space: pre-wrap;
     }
 
     .spoken-caption {
@@ -303,6 +304,7 @@
       <div class="board-controls">
         <button class="circle-btn light" title="مسح السبورة" onclick="clearBoard()">✕</button>
         <div class="right-controls">
+          <button class="circle-btn" id="testVoiceBtn" title="اختبار الصوت" onclick="testVoice()">🔊</button>
           <button class="circle-btn" id="muteBtn" title="تشغيل/كتم الصوت" onclick="toggleMute()">♪</button>
           <button class="circle-btn" id="pauseBtn" title="إيقاف مؤقت/استئناف" onclick="togglePause()">❚❚</button>
           <div class="mascot">00</div>
@@ -338,19 +340,24 @@
         title: "2nd Prep - First Conditional (If)",
         steps: [
           {
-            speech: "أهلاً بيك يا بطل! النهاردة هناخد الحالة الأولى لقاعدة If في منهج تانية إعدادي.",
+            speech: "أهلاً بيك يا بطل! النهاردة هناخد الحالة الأولى لقاعدة If في منهج تانية إعدادي. الحالة دي بنستخدمها لما نتكلم عن حاجة ممكن تحصل فعلاً في المستقبل لو تحقق شرط معين.",
             type: "line",
-            text: "الحالة الأولى (First Conditional) بتعبر عن احتمال ممكن يحصل في المستقبل."
+            text: "الحالة الأولى (First Conditional):\nتُستخدم للتعبير عن موقف أو احتمال حقيقي ممكن يحدث في المستقبل."
           },
           {
-            speech: "التكوين الأساسي: If يجي بعدها مضارع بسيط، والجملة التانية تكون Will والمصدر.",
+            speech: "التكوين الأساسي سهل جداً: If بييجي بعدها فعل الشرط في زمن المضارع البسيط، وجملة جواب الشرط بتكون will والمصدر.",
             type: "formula",
-            text: "If + Present Simple  -->  will + inf."
+            text: "If + Present Simple  -->  will + infinitive (مصدر)"
           },
           {
-            speech: "مثال عملي: لو ذاكرت كويس، هتنجح.",
+            speech: "خد بالك: لو الفعل في المضارع البسيط مع he أو she أو it بنزودله s أو es أو ies. ولو بدأت بـ will + المصدر في الأول، بنحط كوما قبل If.",
+            type: "line",
+            text: "ملاحظة هامة:\n- مع (he / she / it) نضيف (s / es / ies) للمضارع البسيط.\n- مثال: If he studies hard, he will get high marks."
+          },
+          {
+            speech: "مثال عملي من الامتحانات: لو ذاكرت كويس، هتنجح. وممكن نعكس الجملة ونقول هتنجح لو ذاكرت كويس من غير كوما.",
             type: "formula",
-            text: "If you study hard, you will pass."
+            text: "If you study hard, you will pass.\nYou will pass if you study hard."
           }
         ]
       },
@@ -358,14 +365,19 @@
         title: "هندسة 2 إعدادي - نظرية فيثاغورس",
         steps: [
           {
-            speech: "في المثلث القائم الزاوية، مساحة المربع المنشأ على الوتر بتساوي مجموع مساحتي المربعين المنشأين على ضلعي القائمة.",
+            speech: "نظرية فيثاغورس من أهم دروس الهندسة في تانية إعدادي، وبتشتغل على المثلث القائم الزاوية بس. الوتر دايماً هو الضلع اللي في وش الزاوية القائمة وهو أطول ضلع.",
             type: "line",
-            text: "تُستخدم نظرية فيثاغورس في المثلث القائم الزاوية فقط."
+            text: "نظرية فيثاغورس:\nفي المثلث القائم الزاوية، مساحة المربع المنشأ على الوتر = مجموع مساحتي المربعين المنشأين على ضلعي القائمة."
           },
           {
-            speech: "لو المثلث قائم في ب، يبقى الوتر هو أ ج، والقانون بيكون بالشكل ده.",
+            speech: "لو المثلث قائم الزاوية في ب، يبقى الوتر هو أ ج، وضلع القائمة الأول أ ب والتاني ب ج. القانون بيكون كده.",
             type: "formula",
             text: "(AC)^2 = (AB)^2 + (BC)^2"
+          },
+          {
+            speech: "لو عايز تجيب ضلع قائمة مش الوتر، بتطرح مربع الضلع التاني من مربع الوتر وبعدين تاخد الجذر التربيعي. دي غلطة مشهورة في الامتحان.",
+            type: "line",
+            text: "تنبيهات الامتحان:\n- لإيجاد الوتر: نجمع ونأخذ الجذر.\n- لإيجاد ضلع قائمة: نطرح (مربع الوتر - مربع الضلع الآخر) ثم نأخذ الجذر."
           }
         ]
       },
@@ -373,14 +385,19 @@
         title: "علوم 2 إعدادي - الحركة الموجية",
         steps: [
           {
-            speech: "الحركة الموجية هي الحركة الدورية الناشئة عن اهتزاز دقائق الوسط في لحظة ما وباتجاه معين.",
+            speech: "في درس الحركة الموجية، الموجة هي الاضطراب الذي ينتقل ويقوم بنقل الطاقة في اتجاه انتشاره. والموجات نوعين أساسيين لازم تفرق بينهم كويس.",
             type: "line",
-            text: "الموجة المستعرضة: قمم وقيعان. الموجة الطولية: تضاغطات وتخلخلات."
+            text: "أنواع الموجات من حيث اتجاه اهتزاز جزيئات الوسط:\n1- موجات مستعرضة: تتكون من قمم وقيعان.\n2- موجات طولية: تتكون من تضاغطات وتخلخلات."
           },
           {
-            speech: "وقانون سرعة انتشار الموجة بيساوي التردد في الطول الموجي.",
+            speech: "قانون انتشار الموجات بيربط بين سرعة انتشار الموجة والتردد والطول الموجي. السرعة بتساوي التردد في الطول الموجي.",
             type: "formula",
-            text: "v = f × λ"
+            text: "v = f × λ\n(السرعة = التردد × الطول الموجي)"
+          },
+          {
+            speech: "خلي بالك من الوحدات في المسائل: الطول الموجي لازم يكون بالمتر (لو بالسنتي اقسم على 100)، والتردد بالهرتز.",
+            type: "line",
+            text: "ملاحظة حل المسائل:\n- حول الطول الموجي إلى متر (÷ 100) إذا كان بالسنتيمتر.\n- التردد (f) يُقاس بالهرتز (Hz) والسرعة (v) بـ (m/s)."
           }
         ]
       }
@@ -409,7 +426,9 @@
 
     function stopSpeech() {
       if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
       }
     }
 
@@ -424,13 +443,15 @@
       isPaused = !isPaused;
       document.getElementById("pauseBtn").textContent = isPaused ? "▶" : "❚❚";
       if ("speechSynthesis" in window) {
-        if (isPaused) {
-          window.speechSynthesis.pause();
-          setStatus("متوقف مؤقتاً");
-        } else {
-          window.speechSynthesis.resume();
-          setStatus("جاري الشرح...");
-        }
+        try {
+          if (isPaused) {
+            window.speechSynthesis.pause();
+            setStatus("متوقف مؤقتاً");
+          } else {
+            window.speechSynthesis.resume();
+            setStatus("جاري الشرح...");
+          }
+        } catch (e) {}
       }
     }
 
@@ -490,17 +511,75 @@
       }
     }
 
+    function pickArabicVoice() {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === "ar-eg") ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith("ar")) ||
+        null
+      );
+    }
+
+    if ("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        pickArabicVoice();
+      };
+    }
+
     function speakText(text, onDone) {
       if (isMuted || !("speechSynthesis" in window)) {
         setTimeout(onDone, 1400);
         return;
       }
+
+      try {
+        window.speechSynthesis.cancel();
+      } catch (e) {}
+
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "ar-EG";
+      const arVoice = pickArabicVoice();
+      if (arVoice) {
+        utter.voice = arVoice;
+        utter.lang = arVoice.lang;
+      } else {
+        utter.lang = "ar-EG";
+      }
       utter.rate = 0.98;
-      utter.onend = () => onDone();
-      utter.onerror = () => setTimeout(onDone, 1200);
-      window.speechSynthesis.speak(utter);
+
+      let finished = false;
+      const doneOnce = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(safetyTimer);
+        onDone();
+      };
+
+      const estimatedMs = Math.max(2500, text.length * 85 + 2000);
+      const safetyTimer = setTimeout(doneOnce, estimatedMs);
+
+      utter.onend = doneOnce;
+      utter.onerror = doneOnce;
+
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        doneOnce();
+      }
+    }
+
+    function testVoice() {
+      isMuted = false;
+      document.getElementById("muteBtn").textContent = "♪";
+      const voices = ("speechSynthesis" in window) ? (window.speechSynthesis.getVoices() || []) : [];
+      const arVoice = pickArabicVoice();
+      document.getElementById("spokenCaption").textContent =
+        arVoice
+          ? `جاري اختبار الصوت (${arVoice.name} - ${arVoice.lang})...`
+          : `جاري اختبار الصوت (عدد الأصوات المتاحة: ${voices.length})...`;
+      speakText("أهلاً بيك يا أحمد، ده اختبار للصوت على السبورة.", () => {
+        setStatus("جاهز للشرح على السبورة");
+      });
     }
 
     function extractJsonObject(str) {
@@ -531,13 +610,26 @@
         return;
       }
 
-      setStatus("جاري تحضير شرح مفصل...");
+      setStatus("جاري تحضير شرح مفصل ومطوّل...");
       try {
-        const prompt = `أنت معلم مصري خبير للمرحلة الإعدادية تشرح على سبورة بيضاء بأسلوب واضح ومفصل.
-اشرح الموضوع التالي في 5 إلى 7 خطوات متدرجة (تعريف، شرح، قاعدة/قانون، أمثلة محلولة، وتنبيهات الامتحانات).
-أرجع JSON فقط بهذا الشكل بدون أي شرح خارج الـ JSON:
-{"title":"عنوان الدرس","steps":[{"speech":"كلام الشرح بالعامية المصرية المبسطة","type":"line","text":"النص الذي يكتب على السبورة"}]}.
-المطلوب: ${q}`;
+        const prompt = `أنت معلم مصري خبير ومحترف للمرحلة الإعدادية تشرح حصة كاملة وموسّعة جداً على سبورة بيضاء.
+ممنوع تماماً الاختصار أو الاكتفاء بجملة قصيرة أو رؤوس أقلام فقط.
+اشرح "${q}" في 8 خطوات متدرجة ومفصلة جداً:
+1- التمهيد والتعريف الكامل بالدرس ولماذا ندرسه.
+2- الشرح المفصل للفكرة الأساسية خطوة بخطوة.
+3- القاعدة أو القانون أو التكوين بالتفصيل مع توضيح كل جزء.
+4- مثال محلول رقم (1) خطوة بخطوة مع تفسير لماذا اخترنا هذا الحل.
+5- مثال محلول رقم (2) بفكرة أعمق خطوة بخطوة.
+6- الحالات الخاصة أو الاستثناءات التي تسبب لخبطة للطلاب.
+7- أشهر أخطاء الطلاب في الامتحانات وكيف نتجنبها.
+8- مراجعة شاملة وملخص نهائي يثبت المعلومة.
+
+شروط إلزامية لكل عنصر في "steps":
+- "speech": يجب أن يكون شرحاً تفصيلياً مطولاً بالعامية المصرية التعليمية الواضحة (لا يقل عن 4 إلى 6 جمل كاملة تشرح وتعلّل وتضرب أمثلة).
+- "text": يجب أن يكون محتوى غنياً ومفصلاً للسبورة (شرح + أمثلة كاملة + خطوات حل، وليس سطراً واحداً مختصراً).
+
+أرجع JSON فقط بهذا الشكل بدون أي كلام قبله أو بعده:
+{"title":"عنوان الدرس","steps":[{"speech":"شرح تفصيلي طويل جداً","type":"line","text":"محتوى تفصيلي وأمثلة على السبورة"}]}`;
 
         const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
@@ -547,8 +639,8 @@
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
               generationConfig: {
-                maxOutputTokens: 2500,
-                temperature: 0.5
+                maxOutputTokens: 6000,
+                temperature: 0.7
               }
             })
           }
