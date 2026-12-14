@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سبورة المعلم المصري - إعدادي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #111216;
+      --board-bg: #f7f7fb;
+      --dot-color: #d8d9e3;
+      --ink-dark: #1c1d24;
+      --accent: #6c5ce7;
+      --pill-bg: #17181f;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      height: 94dvh;
+      max-height: 860px;
+      background: #181920;
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.65);
+    }
+
+    .top-bar {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #14151b;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .mascot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #5b4cf5;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      letter-spacing: 1px;
+      font-weight: 800;
+    }
+
+    select.lesson-pick {
+      background: #232530;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12px;
+      outline: none;
+      max-width: 210px;
+    }
+
+    .board-area {
+      position: relative;
+      flex: 1;
+      background-color: var(--board-bg);
+      background-image: radial-gradient(var(--dot-color) 1.35px, transparent 1.35px);
+      background-size: 20px 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .board-controls {
+      position: relative;
+      z-index: 3;
+      padding: 14px 16px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .circle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: #181920;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .circle-btn.light {
+      background: #e8e9f2;
+      color: #181920;
+    }
+
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-pill {
+      position: relative;
+      z-index: 3;
+      align-self: center;
+      background: rgba(24, 25, 32, 0.07);
+      color: #3c3f52;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .board-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      padding: 12px 22px 18px;
+      overflow-y: auto;
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .handwriting-title {
+      font-family: 'Cairo', 'Caveat', cursive;
+      font-size: 26px;
+      font-weight: 800;
+      color: #2d238a;
+      text-align: center;
+      min-height: 38px;
+    }
+
+    .board-line {
+      font-family: 'Cairo', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      white-space: pre-wrap;
+    }
+
+    .board-formula {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Caveat', 'Cairo', sans-serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: #0f766e;
+      background: rgba(15, 118, 110, 0.08);
+      border-left: 4px solid #0f766e;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .spoken-caption {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(28, 29, 36, 0.1);
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #262836;
+      line-height: 1.5;
+    }
+
+    .composer-wrap {
+      padding: 10px 12px 14px;
+      background: #14151b;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-box {
+      flex: 1;
+      background: #22242e;
+      border-radius: 22px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .input-box textarea {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-family: 'Cairo', sans-serif;
+      font-size: 14px;
+      resize: none;
+      outline: none;
+      max-height: 70px;
+      line-height: 1.4;
+    }
+
+    .send-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .mic-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: #232530;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .api-bar {
+      background: #101116;
+      padding: 6px 14px 10px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      font-size: 11px;
+      color: #9aa0b4;
+    }
+
+    .api-bar input {
+      flex: 1;
+      background: #1b1d26;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 11px;
+      outline: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="mascot">00</div>
+        <span>Whiteboard</span>
+      </div>
+      <select id="lessonSelect" class="lesson-pick" onchange="startSelectedLesson()">
+        <option value="if_prep2">تانية إعدادي - قاعدة If (الأولى)</option>
+        <option value="pythagoras_prep2">تانية إعدادي - نظرية فيثاغورس</option>
+        <option value="waves_prep2">تانية إعدادي - الحركة الموجية</option>
+      </select>
+    </div>
+
+    <div class="board-area">
+      <div class="board-controls">
+        <button class="circle-btn light" title="مسح السبورة" onclick="clearBoard()">✕</button>
+        <div class="right-controls">
+          <button class="circle-btn" id="muteBtn" title="تشغيل/كتم الصوت" onclick="toggleMute()">🔊</button>
+          <button class="circle-btn" id="pauseBtn" title="إيقاف مؤقت/استئناف" onclick="togglePause()">❚❚</button>
+          <div class="mascot">00</div>
+        </div>
+      </div>
+
+      <div class="status-pill" id="statusPill">جاهز للشرح على السبورة</div>
+
+      <div class="board-content" id="boardContent">
+        <div class="handwriting-title" id="boardTitle">اشرحلي أي درس في إعدادي</div>
+        <div id="boardSteps"></div>
+        <div class="spoken-caption" id="spokenCaption">اختار درس من فوق أو اكتب سؤالك تحت وهشرحهولك خطوة بخطوة.</div>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="input-box">
+        <textarea id="questionInput" rows="1" placeholder="تانية إعدادي الترم الأول If قاعدة..."></textarea>
+        <button class="send-btn" title="إرسال" onclick="handleAsk()">➤</button>
+      </div>
+      <button class="mic-btn" title="إدخال صوتي" onclick="startVoiceInput()">🎤</button>
+    </div>
+
+    <div class="api-bar">
+      <span>Gemini Key (اختياري للأسئلة الحرة):</span>
+      <input type="password" id="apiKeyInput" placeholder="ألصق مفتاح Gemini API هنا..." />
+    </div>
+  </div>
+
+  <script>
+    const LESSONS = {
+      if_prep2: {
+        title: "2nd Prep - First Conditional (If)",
+        steps: [
+          {
+            speech: "أهلاً بيك يا بطل! النهاردة هناخد الحالة الأولى لقاعدة If في منهج تانية إعدادي.",
+            type: "line",
+            text: "الحالة الأولى (First Conditional) بتعبر عن احتمال حقيقي أو ممكن يحصل في المستقبل."
+          },
+          {
+            speech: "التكوين الأساسي سهل جداً: If يجي بعدها مضارع بسيط، والجملة التانية تكون Will والمصدر.",
+            type: "formula",
+            text: "If + Present Simple  -->  will + inf."
+          },
+          {
+            speech: "خد المثال ده: لو ذاكرت كويس، هتنجح. لاحظ study مضارع بسيط و will pass فعل في المصدر.",
+            type: "formula",
+            text: "If you study hard, you will pass."
+          }
+        ]
+      },
+      pythagoras_prep2: {
+        title: "هندسة 2 إعدادي - نظرية فيثاغورس",
+        steps: [
+          {
+            speech: "في المثلث القائم الزاوية، مساحة المربع المنشأ على الوتر بتساوي مجموع مساحتي المربعين المنشأين على ضلعي القائمة.",
+            type: "line",
+            text: "تُستخدم نظرية فيثاغورس في المثلث القائم الزاوية فقط."
+          },
+          {
+            speech: "لو المثلث قائم في ب، يبقى الوتر هو أ ج، والقانون بيكون بالشكل ده.",
+            type: "formula",
+            text: "(AC)^2 = (AB)^2 + (BC)^2"
+          }
+        ]
+      },
+      waves_prep2: {
+        title: "علوم 2 إعدادي - الحركة الموجية",
+        steps: [
+          {
+            speech: "الحركة الموجية هي الحركة الدورية الناشئة عن اهتزاز دقائق الوسط في لحظة ما وباتجاه معين.",
+            type: "line",
+            text: "الموجة بتتكون من قمم وقيعان في الموجات المستعرضة، وتضاغطات وتخلخلات في الطولية."
+          },
+          {
+            speech: "وقانون سرعة انتشار الموجة بيساوي التردد في الطول الموجي.",
+            type: "formula",
+            text: "v = f × λ"
+          }
+        ]
+      }
+    };
+
+    let currentSteps = [];
+    let stepIndex = 0;
+    let isPaused = false;
+    let isMuted = false;
+    let isPlaying = false;
+
+    function setStatus(txt) {
+      document.getElementById("statusPill").textContent = txt;
+    }
+
+    function clearBoard() {
+      stopSpeech();
+      isPlaying = false;
+      isPaused = false;
+      stepIndex = 0;
+      document.getElementById("boardTitle").textContent = "السبورة جاهزة";
+      document.getElementById("boardSteps").innerHTML = "";
+      document.getElementById("spokenCaption").textContent = "تم مسح السبورة. اختار درس أو اكتب سؤالك.";
+      setStatus("تم المسح");
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      document.getElementById("muteBtn").textContent = isMuted ? "🔇" : "🔊";
+      if (isMuted) stopSpeech();
+    }
+
+    function togglePause() {
+      if (!isPlaying) return;
+      isPaused = !isPaused;
+      document.getElementById("pauseBtn").textContent = isPaused ? "▶" : "❚❚";
+      if ("speechSynthesis" in window) {
+        if (isPaused) {
+          window.speechSynthesis.pause();
+          setStatus("متوقف مؤقتاً");
+        } else {
+          window.speechSynthesis.resume();
+          setStatus("جاري الشرح...");
+        }
+      }
+    }
+
+    function startSelectedLesson() {
+      const key = document.getElementById("lessonSelect").value;
+      const lesson = LESSONS[key];
+      runLessonSteps(lesson.title, lesson.steps);
+    }
+
+    function runLessonSteps(title, steps) {
+      stopSpeech();
+      isPaused = false;
+      isPlaying = true;
+      stepIndex = 0;
+      currentSteps = steps;
+      document.getElementById("pauseBtn").textContent = "❚❚";
+      document.getElementById("boardTitle").textContent = title;
+      document.getElementById("boardSteps").innerHTML = "";
+      playNextStep();
+    }
+
+    function playNextStep() {
+      if (!isPlaying) return;
+      if (stepIndex >= currentSteps.length) {
+        isPlaying = false;
+        setStatus("تم شرح الدرس");
+        return;
+      }
+
+      const step = currentSteps[stepIndex];
+      setStatus(`الخطوة ${stepIndex + 1} من ${currentSteps.length}`);
+      document.getElementById("spokenCaption").textContent = step.speech;
+
+      const el = document.createElement("div");
+      el.className = step.type === "formula" ? "board-formula" : "board-line";
+      document.getElementById("boardSteps").appendChild(el);
+
+      typeWriter(el, step.text, 0, () => {
+        speakText(step.speech, () => {
+          stepIndex++;
+          setTimeout(playNextStep, 450);
+        });
+      });
+    }
+
+    function typeWriter(el, fullText, idx, onDone) {
+      if (!isPlaying) return;
+      if (isPaused) {
+        setTimeout(() => typeWriter(el, fullText, idx, onDone), 120);
+        return;
+      }
+      if (idx <= fullText.length) {
+        el.textContent = fullText.slice(0, idx);
+        setTimeout(() => typeWriter(el, fullText, idx + 1, onDone), 24);
+      } else {
+        onDone();
+      }
+    }
+
+    function speakText(text, onDone) {
+      if (isMuted || !("speechSynthesis" in window)) {
+        setTimeout(onDone, 1400);
+        return;
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ar-EG";
+      utter.rate = 0.98;
+      utter.onend = () => onDone();
+      utter.onerror = () => setTimeout(onDone, 1200);
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function handleAsk() {
+      const input = document.getElementById("questionInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+
+      const apiKey = document.getElementById("apiKeyInput").value.trim();
+      if (!apiKey) {
+        runLessonSteps(q, [
+          {
+            speech: `سؤالك هو: ${q}. عشان أشرح أي سؤال جديد خارج الدروس الجاهزة، حط مفتاح Gemini API تحت أو اختار درس من القائمة فوق.`,
+            type: "line",
+            text: `السؤال: ${q}\nالوضع الحالي: دروس إعدادي جاهزة + ربط Gemini API للأسئلة الحرة.`
+          }
+        ]);
+        return;
+      }
+
+      setStatus("جاري تجهيز الشرح...");
+      try {
+        const prompt = `أنت معلم مصري للمرحلة الإعدادية تشرح على سبورة بيضاء. رد بصيغة JSON فقط بدون markdown:
+{"title":"عنوان الدرس","steps":[{"speech":"كلام الشرح بالعامية المصرية المبسطة","type":"line أو formula","text":"النص أو القاعدة التي تكتب على السبورة"}]}.
+المطلوب: ${q}`;
+
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          }
+        );
+        const data = await res.json();
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const clean = raw.replace(/```json|```/g, "").trim();
+        const parsed = JSON.parse(clean);
+        runLessonSteps(parsed.title || q, parsed.steps || []);
+      } catch (err) {
+        setStatus("حدث خطأ في الاتصال");
+        document.getElementById("spokenCaption").textContent = "تأكد من مفتاح الـ API أو الاتصال بالإنترنت.";
+      }
+    }
+
+    function startVoiceInput() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("المتصفح الحالي لا يدعم الإملاء الصوتي المباشر، يمكنك الكتابة في المربع.");
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = "ar-EG";
+      rec.onresult = (e) => {
+        document.getElementById("questionInput").value = e.results[0][0].transcript;
+        handleAsk();
+      };
+      rec.start();
+    }
+  </script>
+</body>
+</html>
